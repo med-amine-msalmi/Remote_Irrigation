@@ -5,13 +5,13 @@
   "main": "index.js",
   "scripts": {
     "dev": "node --watch src/server.js",
-     "start": "node src/server.js",
+    "start": "node src/server.js",
+    "db:generate":"drizzle-kit generate",
+    "db:migrate":"drizzle-kit migrate",
     "test": "vitest run",
     "lint": "eslint "
 
   },
-  "db:generate":"drizzle kit generate",
-  "db:migrate":"drizzle kit migrate",
   "keywords": [],
   "author": "",
   "license": "ISC",
