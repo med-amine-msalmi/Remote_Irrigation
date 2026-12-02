@@ -7,13 +7,13 @@ import {
   unique,
 } from "drizzle-orm/pg-core";
 
-import { users } from "../auth/users.entity.js";
+import { users } from "../auth/auth.entity.js";
 
 export const devices = pgTable(
   "devices",
   {
     id: integer().primaryKey().generatedAlwaysAsIdentity(),
-    userId: integer("user_id")
+    userId: text("user_id")
       .notNull()
       .references(() => users.id),
     controller: text("controller").notNull(),
@@ -23,7 +23,5 @@ export const devices = pgTable(
     state: text().notNull().default("UNKNOWN"),
     stateUpdatedAt: timestamp("state_updated_at", { withTimezone: true }),
   },
-  (t) => [
-    unique().on(t.controller, t.typeOfDevice, t.channel),
-  ],
+  (t) => [unique().on(t.controller, t.typeOfDevice, t.channel)],
 );

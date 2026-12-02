@@ -8,7 +8,7 @@ import {
   unique,
   index,
 } from "drizzle-orm/pg-core";
-import { users } from "../auth/users.entity.js";
+import { users } from "../auth/auth.entity.js";
 import { devices } from "../devices/devices.entity.js";
 
 export const commandAction = pgEnum("command_action", ["OPEN", "CLOSE"]);
@@ -30,7 +30,7 @@ export const commands = pgTable(
     deviceId: integer("device_id")
       .notNull()
       .references(() => devices.id),
-    userId: integer("user_id")
+    userId: text("user_id")
       .notNull()
       .references(() => users.id),
     requestId: text("request_id").notNull(),
