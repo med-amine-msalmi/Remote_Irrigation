@@ -19,11 +19,28 @@ export const auth = betterAuth({
     },
   },
 
+  trustedOrigins: [
+    process.env.FRONTEND_URL || "http://localhost:3000",
+    process.env.BACKEND_URL || "http://localhost:4000",
+  ],
   user: {
+    modelName: "users",
     additionalFields: {
       firstname: { type: "string", required: false },
       lastname: { type: "string", required: false },
     },
+  },
+  account: {
+    modelName: "accounts",
+  },
+  session: {
+    modelName: "sessions",
+  },
+  account: {
+    modelName: "accounts",
+  },
+  verification: {
+    modelName: "verifications",
   },
 
   plugins: [bearer()], // lets the mobile app send "Authorization: Bearer <token>"

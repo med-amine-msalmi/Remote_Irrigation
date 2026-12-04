@@ -9,7 +9,7 @@ import {
 
 import { users } from "../auth/auth.entity.js";
 
-export const devices = pgTable(
+export const device = pgTable(
   "devices",
   {
     id: integer().primaryKey().generatedAlwaysAsIdentity(),
