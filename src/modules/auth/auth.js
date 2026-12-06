@@ -2,6 +2,7 @@ import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { bearer } from "better-auth/plugins";
 import { db } from "../../db/index.js";
+import sendEmailForVerification from "../../utils/sendEmailForVerfication.js";
 import * as schema from "./auth.entity.js";
 
 export const auth = betterAuth({
@@ -10,8 +11,13 @@ export const auth = betterAuth({
 
   database: drizzleAdapter(db, { provider: "pg", schema }),
 
-  emailAndPassword: { enabled: true }, // set to false if you want Google only
+  emailAndPassword: { enabled: true, requireEmailVerification: true }, // set to false if you want Google only
 
+  emailVerification: {
+    sendOnSignUp: true,
+    autoSignInAfterVerification: true,
+    sendVerificationEmail: sendEmailForVerification,
+  },
   socialProviders: {
     google: {
       clientId: process.env.GOOGLE_CLIENT_ID,
@@ -30,9 +36,7 @@ export const auth = betterAuth({
       lastname: { type: "string", required: false },
     },
   },
-  account: {
-    modelName: "accounts",
-  },
+
   session: {
     modelName: "sessions",
   },
