@@ -26,5 +26,8 @@ export const device = pgTable(
       .notNull(),
     stateUpdatedAt: timestamp("state_updated_at", { withTimezone: true }),
   },
-  (t) => [unique().on(t.controllerId)],
+  (t) => [
+    unique().on(t.controllerId),
+    unique().on(t.userId, t.typeOfDevice, t.controllerId),
+  ],
 );
