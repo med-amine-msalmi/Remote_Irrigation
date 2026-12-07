@@ -16,12 +16,15 @@ export const device = pgTable(
     userId: text("user_id")
       .notNull()
       .references(() => users.id),
-    controller: text("controller").notNull(),
+    controllerId: text("controller_id").notNull(),
     typeOfDevice: text("type_of_device").notNull(),
     channel: smallint().notNull(),
     name: text().notNull(),
     state: text().notNull().default("UNKNOWN"),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .defaultNow()
+      .notNull(),
     stateUpdatedAt: timestamp("state_updated_at", { withTimezone: true }),
   },
-  (t) => [unique().on(t.controller, t.typeOfDevice, t.channel)],
+  (t) => [unique().on(t.controllerId)],
 );

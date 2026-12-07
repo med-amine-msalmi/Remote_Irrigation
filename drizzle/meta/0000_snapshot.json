@@ -1,5 +1,5 @@
 {
-  "id": "f729529c-a368-4e57-aeba-f7e928948227",
+  "id": "fdfff66f-713a-4e8d-874f-ce8dec01e5df",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "version": "7",
   "dialect": "postgresql",
@@ -537,8 +537,8 @@
           "primaryKey": false,
           "notNull": true
         },
-        "controller": {
-          "name": "controller",
+        "controller_id": {
+          "name": "controller_id",
           "type": "text",
           "primaryKey": false,
           "notNull": true
@@ -568,6 +568,13 @@
           "notNull": true,
           "default": "'UNKNOWN'"
         },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
         "state_updated_at": {
           "name": "state_updated_at",
           "type": "timestamp with time zone",
@@ -593,13 +600,11 @@
       },
       "compositePrimaryKeys": {},
       "uniqueConstraints": {
-        "devices_controller_type_of_device_channel_unique": {
-          "name": "devices_controller_type_of_device_channel_unique",
+        "devices_controller_id_unique": {
+          "name": "devices_controller_id_unique",
           "nullsNotDistinct": false,
           "columns": [
-            "controller",
-            "type_of_device",
-            "channel"
+            "controller_id"
           ]
         }
       },

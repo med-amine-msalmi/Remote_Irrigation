@@ -64,13 +64,14 @@ CREATE TABLE "commands" (
 CREATE TABLE "devices" (
 	"id" integer PRIMARY KEY GENERATED ALWAYS AS IDENTITY (sequence name "devices_id_seq" INCREMENT BY 1 MINVALUE 1 MAXVALUE 2147483647 START WITH 1 CACHE 1),
 	"user_id" text NOT NULL,
-	"controller" text NOT NULL,
+	"controller_id" text NOT NULL,
 	"type_of_device" text NOT NULL,
 	"channel" smallint NOT NULL,
 	"name" text NOT NULL,
 	"state" text DEFAULT 'UNKNOWN' NOT NULL,
+	"created_at" timestamp with time zone DEFAULT now() NOT NULL,
 	"state_updated_at" timestamp with time zone,
-	CONSTRAINT "devices_controller_type_of_device_channel_unique" UNIQUE("controller","type_of_device","channel")
+	CONSTRAINT "devices_controller_id_unique" UNIQUE("controller_id")
 );
 --> statement-breakpoint
 ALTER TABLE "accounts" ADD CONSTRAINT "accounts_user_id_users_id_fk" FOREIGN KEY ("user_id") REFERENCES "public"."users"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint

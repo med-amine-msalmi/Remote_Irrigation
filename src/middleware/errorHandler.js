@@ -25,5 +25,7 @@ export function errorHandler(err, req, res, next) {
   }
 
   console.error(err); // unexpected error: log it, never send details to the client
-  res.status(500).json({ error: "INTERNAL", message: "Something went wrong" });
+  return res
+    .status(500)
+    .json({ error: "INTERNAL", message: "Something went wrong" });
 }
