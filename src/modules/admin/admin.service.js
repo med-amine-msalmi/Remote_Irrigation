@@ -2,7 +2,7 @@ import { eq } from "drizzle-orm";
 import { HttpError } from "../../utils/error.js";
 import { db } from "../../db/index.js";
 import { device } from "../devices/devices.entity.js";
-
+import { users } from "../auth/auth.entity.js";
 function buildDevices({ userId, controllerId, numberOfValves, numberOfPumps }) {
   const valves = Array.from({ length: numberOfValves }, (_, i) => ({
     userId,
