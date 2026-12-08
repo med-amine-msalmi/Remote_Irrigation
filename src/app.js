@@ -9,8 +9,6 @@ const app = express();
 app.all("/api/auth/*splat", toNodeHandler(auth));
 
 app.use(express.json({ limit: "10kb" }));
-//centralized all error in one place
-app.use(errorHandler);
 
 //mount the devices router
 app.use("/api/devices", devicesRouter);
@@ -22,4 +20,6 @@ app.get("/me", requireAuth, (req, res) => {
   res.json({ userId: req.userId });
 });
 
+//centralized all error in one place
+app.use(errorHandler);
 export default app;

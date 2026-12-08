@@ -1,5 +1,5 @@
 {
-  "id": "fdfff66f-713a-4e8d-874f-ce8dec01e5df",
+  "id": "8e9f93c8-038e-4b8b-949a-32624a7c42ff",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "version": "7",
   "dialect": "postgresql",
@@ -604,6 +604,15 @@
           "name": "devices_controller_id_unique",
           "nullsNotDistinct": false,
           "columns": [
+            "controller_id"
+          ]
+        },
+        "devices_user_id_type_of_device_controller_id_unique": {
+          "name": "devices_user_id_type_of_device_controller_id_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "user_id",
+            "type_of_device",
             "controller_id"
           ]
         }

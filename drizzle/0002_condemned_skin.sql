@@ -1,0 +1,2 @@
+ALTER TABLE "devices" DROP CONSTRAINT "devices_user_id_type_of_device_controller_id_unique";--> statement-breakpoint
+ALTER TABLE "devices" ADD CONSTRAINT "devices_user_id_type_of_device_controller_id_channel_unique" UNIQUE("user_id","type_of_device","controller_id","channel");

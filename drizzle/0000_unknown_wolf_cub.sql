@@ -71,7 +71,8 @@ CREATE TABLE "devices" (
 	"state" text DEFAULT 'UNKNOWN' NOT NULL,
 	"created_at" timestamp with time zone DEFAULT now() NOT NULL,
 	"state_updated_at" timestamp with time zone,
-	CONSTRAINT "devices_controller_id_unique" UNIQUE("controller_id")
+	CONSTRAINT "devices_controller_id_unique" UNIQUE("controller_id"),
+	CONSTRAINT "devices_user_id_type_of_device_controller_id_unique" UNIQUE("user_id","type_of_device","controller_id")
 );
 --> statement-breakpoint
 ALTER TABLE "accounts" ADD CONSTRAINT "accounts_user_id_users_id_fk" FOREIGN KEY ("user_id") REFERENCES "public"."users"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
