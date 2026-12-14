@@ -33,7 +33,6 @@ export const commands = pgTable(
     userId: text("user_id")
       .notNull()
       .references(() => users.id),
-    requestId: text("request_id").notNull(),
     action: commandAction().notNull(),
     status: commandStatus().notNull().default("PENDING"),
     createdAt: timestamp("created_at", { withTimezone: true })
@@ -41,7 +40,6 @@ export const commands = pgTable(
       .defaultNow(),
   },
   (t) => [
-    unique("commands_user_request_unique").on(t.userId, t.requestId),
     index("commands_device_created_idx").on(t.deviceId, t.createdAt),
     index("commands_status_created_idx").on(t.status, t.createdAt),
   ],
