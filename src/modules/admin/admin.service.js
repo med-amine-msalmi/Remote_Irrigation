@@ -3,6 +3,7 @@ import { HttpError } from "../../utils/error.js";
 import { db } from "../../db/index.js";
 import { device } from "../devices/devices.entity.js";
 import { users } from "../auth/auth.entity.js";
+import { addBoard } from "../board/board.services.js";
 function buildDevices({ userId, controllerId, numberOfValves, numberOfPumps }) {
   const valves = Array.from({ length: numberOfValves }, (_, i) => ({
     userId,
@@ -38,15 +39,9 @@ export async function CreateBoardWithDevices({
   if (!owner) {
     throw new HttpError(404, "owner not found with the provided id", userId);
   }
+
   //verify if the controllerId  already exists
-  const existingControllers = await db
-    .select()
-    .from(device)
-    .where(eq(device.controllerId, controllerId))
-    .limit(1);
-  if (existingControllers.length > 0) {
-    throw new HttpError(409, "Board already exists");
-  }
+  const addedBoard = await addBoard({ userId, controllerId });
 
   const devicesToInsert = buildDevices({
     userId,

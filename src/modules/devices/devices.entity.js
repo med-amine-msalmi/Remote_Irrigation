@@ -8,7 +8,7 @@ import {
 } from "drizzle-orm/pg-core";
 
 import { users } from "../auth/auth.entity.js";
-
+import { board } from "../board/board.entity.js";
 export const device = pgTable(
   "devices",
   {
@@ -16,7 +16,9 @@ export const device = pgTable(
     userId: text("user_id")
       .notNull()
       .references(() => users.id),
-    controllerId: text("controller_id").notNull(),
+    controllerId: text("controller_id")
+      .notNull()
+      .references(() => board.controllerId),
     typeOfDevice: text("type_of_device").notNull(),
     channel: smallint().notNull(),
     name: text().notNull(),
@@ -24,7 +26,9 @@ export const device = pgTable(
     createdAt: timestamp("created_at", { withTimezone: true })
       .defaultNow()
       .notNull(),
-    stateUpdatedAt: timestamp("state_updated_at", { withTimezone: true }),
+    stateUpdatedAt: timestamp("state_updated_at", {
+      withTimezone: true,
+    }).$onUpdate(() => new Date()),
   },
   (t) => [unique().on(t.userId, t.typeOfDevice, t.controllerId, t.channel)],
 );
